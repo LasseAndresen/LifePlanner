@@ -1,7 +1,5 @@
 # Schedulist (LifePlanner) Project Instructions
 
-These instructions complement `.agents/rules/code-style-guide.md` with project-specific architecture, conventions, and hard-won pitfalls.
-
 ## Identity & Tech Stack
 - **Product naming**: Use **Schedulist** in all user-facing UI, copy, and docs. Keep existing code namespaces (`LifePlanner.Api.*`), `LifePlannerDbContext`, and `LifePlanner.Api.csproj` unchanged.
 - **Frontend (`client/`)**: Angular 21 standalone components, Signals (`signal()` / `computed()`), Angular CDK Drag & Drop, Vanilla CSS with **Midnight Glass** tokens in `client/src/styles.css`, Vitest, Prettier.
@@ -9,6 +7,7 @@ These instructions complement `.agents/rules/code-style-guide.md` with project-s
 - **Dual Databases**: SQLite in `Development` and PostgreSQL (`Npgsql`, with `Npgsql.EnableLegacyTimestampBehavior` enabled) in `Production`, configured conditionally in `server/Program.cs`.
 
 ## Architecture & Conventions
+- **Code style**: Follow pragmatic DRY and SOLID—prefer plain functions for simple helpers and SOLID layering for complex domain logic.
 - **Frontend Smart/Dumb split**: Keep domain logic, HTTP calls, state management, and layout math in `@Injectable` services (using Signals); keep UI components presentational (`@Input()`/`@Output()`). Prefer separate `.html` and `.css` files for non-trivial components instead of large inline templates/styles.
 - **Backend layering & DTOs**: Keep `server/Endpoints/*Endpoints.cs` thin (validation, HTTP status codes, `{ detail = ... }` error payloads). Place business logic in `server/Services/` and persistence queries in `server/Repositories/`. Always return DTOs/projections—never raw EF Core entities (prevents circular reference serialization bugs).
 - **Minimal API model binding**: On mutating endpoints (`POST`/`PUT`), pass caller parameters like `requesterId` inside the JSON request body DTO rather than mixing query parameters with a JSON body.

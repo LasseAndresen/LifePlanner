@@ -41,4 +41,4 @@ Use this checklist when adding a new feature that spans the .NET backend and Ang
 
 ## 4. Tests & Verification
 1. Add/update unit tests using the `generate-unit-tests` skill (`server.tests/test_*.cs` and `client/src/app/**/test_*.spec.ts`).
-2. Run the `verify-ci` skill to confirm Prettier, Vitest, Angular production build, and `.NET` build/tests all pass.
+2. Run the `ci-gate` skill (or the verification commands in `AGENTS.md`) to confirm Prettier, Vitest, Angular production build, and `.NET` build/tests all pass.
